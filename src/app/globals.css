@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 32 53% 94%;   /* Warm Luxury Background #F8F0E7 */
+  --foreground: 0 0% 0%;       /* Title-Active Black #000000 */
+  --card: 0 0% 99%;            /* Off-white #FCFCFC */
+  --card-foreground: 0 0% 20%; /* Body #333333 */
+  --popover: 0 0% 99%;
+  --popover-foreground: 0 0% 20%;
+  --primary: 18 33% 51%;      /* Premium Primary #A8715A */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 18 65% 62%;    /* Accent Secondary #DD8560 */
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 33%;           /* Label #555555 */
+  --muted-foreground: 0 0% 53%; /* Placeholder #888888 */
+  --accent: 18 65% 62%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 33 38% 80%;       /* Line #E0CFBA */
+  --input: 0 0% 98%;          /* Input Background #F9F9F9 */
+  --ring: 18 33% 51%;
+  --radius: 0px;              /* Sharp edges define modern premium fashion labels */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-xl: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-md: var(--radius);
+  --radius-sm: var(--radius);
+  --font-tenor: var(--font-tenor), sans-serif;
+  --font-bodoni: var(--font-bodoni), serif;
+  --font-inter: var(--font-inter), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-inter), sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+.font-brand-header {
+  font-family: var(--font-tenor), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.font-brand-serif {
+  font-family: var(--font-bodoni), serif;
+  font-style: italic;
+}
+
+.open-fashion-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px auto;
+}
+
+.open-fashion-divider::before,
+.open-fashion-divider::after {
+  content: "";
+  height: 1px;
+  width: 60px;
+  background-color: hsl(var(--border));
+}
+
+.open-fashion-divider-diamond {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1px solid hsl(var(--primary));
+  background-color: transparent;
+}
+
+.luxury-btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-tenor), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #000000;
+}
+
+.luxury-btn-primary:hover {
+  background-color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  transform: translateY(-2px);
+}
+
+.luxury-btn-secondary {
+  background-color: transparent;
+  color: #000000;
+  font-family: var(--font-tenor), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px 24px;
+  border: 1px solid hsl(var(--border));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.luxury-btn-secondary:hover {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
